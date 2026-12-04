@@ -82,7 +82,8 @@
             "group": "Status",
             "pages": [
               "api-reference/flights/status",
-              "api-reference/airports/status"
+              "api-reference/airports/status",
+              "api-reference/fixes/status"
             ]
           },
           {
@@ -105,6 +106,7 @@
               "api-reference/live/events",
               "api-reference/live/flight-status",
               "api-reference/live/airport-status",
+              "api-reference/live/fix-status",
               "api-reference/live/pireps"
             ]
           },

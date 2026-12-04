@@ -1,6 +1,6 @@
 ---
 title: "Live updates"
-description: "Stream live transcripts, events, flight statuses, airport statuses, and PIREPs over one Enhanced Radar WebSocket."
+description: "Stream live transcripts, events, flight statuses, airport statuses, fix statuses, and PIREPs over one Enhanced Radar WebSocket."
 ---
 
 `GET /api/v0/live` opens one WebSocket. Subscribe to as many topics as you need on the same connection, and unsubscribe when you no longer want one.
@@ -11,6 +11,7 @@ description: "Stream live transcripts, events, flight statuses, airport statuses
 | [`events`](/api-reference/live/events) | Events as they are reported and updated. |
 | [`flight_status`](/api-reference/live/flight-status) | One flight's status as it changes. |
 | [`airport_status`](/api-reference/live/airport-status) | One airport's complete status. |
+| [`fix_status`](/api-reference/live/fix-status) | Each new status of a set of fixes. |
 | [`pireps`](/api-reference/live/pireps) | Each new PIREP that matches a search. |
 
 ## Connect and subscribe
@@ -61,4 +62,5 @@ Reconnect whenever the connection closes. Subscriptions belong to the connection
 | `events` | Replace an earlier message for the same `event_id` with the newer one. |
 | `flight_status` | Order by `status_at`. |
 | `airport_status` | Replace the previous status. Use `generated_at` to ignore one older than a status you already have. |
+| `fix_status` | Order by `happened_at`. A status can arrive after a later status of the same fix, for example when its audio arrives late. |
 | `pireps` | Order by `happened_at`; updates arrive in the order PIREPs are stored. |

@@ -61,10 +61,11 @@ When the client connects, it opens a browser window. Sign in to your Enhanced Ra
 | `search_events` | Notable things that happened on frequency, described in plain words. | \$1.00 per search plus \$1.00 per event returned |
 | `get_event` | One event with all its updates. | \$1.00 |
 | `get_flight_status` | The latest status of one flight as of a given time. | \$0.12, free when there is no status |
+| `get_fix_status` | Traffic-management statuses of up to 10 fixes in a window of up to 7 days: in-trail spacing, closures, holding, and restrictions ending, each fix's oldest first. | \$1.00 per call plus \$2.00 per status returned |
 | `search_pireps` | Pilot weather reports within a radius of a point, in a window of up to 6 hours. | \$0.15 per PIREP returned |
-| `answer_question` | Answers a question that needs several lookups combined, such as whether a flight diverted and why, with the evidence behind it. | \$0.01 per record reviewed, at least 300 and at most `record_limit` (default 1,000) |
+| `answer_question` | Answers a question that needs data the other tools do not return, such as ADS-B positions, FAA SWIM records, weather, or the web, with the evidence behind it. | \$0.01 per record reviewed, at least 300 and at most `record_limit` (default 1,000) |
 
-Tools are charged to your organization the same way as the matching REST routes: an empty transcript or PIREP result is free, as is `get_flight_status` when `status` is `null`, and `search_events` charges for the search even when no event matches. See [Pricing](/pricing) and [Billing](/concepts/billing).
+Tools are charged to your organization the same way as the matching REST routes: an empty transcript or PIREP result is free, as is `get_flight_status` when `status` is `null`, `search_events` charges for the search even when no event matches, and `get_fix_status` charges for the call even when no status is returned. See [Pricing](/pricing) and [Billing](/concepts/billing).
 
 Transcript results from `get_transcripts` and `get_transcript` leave out word timings: `word_timestamps` is `null`. The REST API returns them when they are available.
 

@@ -47,12 +47,14 @@ curl -s -D /dev/stderr -o /dev/null -H "Authorization: Bearer $ER_API_KEY" \
 | [`GET /api/v0/events/{event_id}`](/api-reference/events/get) | The event. | `event_pull` |
 | [`GET /api/v0/flights/status`](/api-reference/flights/status) | The status. Free when `status` is `null`. | `flight_status_update` |
 | [`GET /api/v0/airports/status`](/api-reference/airports/status) | The status. | `airport_status_update` |
+| [`GET /api/v0/fixes/status`](/api-reference/fixes/status) | Each request, even when no status is returned, plus each status returned. | `fix_status_query`, `fix_status_pull` |
 | [`GET /api/v0/pireps`](/api-reference/pireps/search) | Each PIREP returned. | `pirep` |
 | [`POST /api/v0/answers`](/api-reference/answers/create) | Each record reviewed, with a minimum of 300 per answer. | `answer_record` |
 | Live [`transcripts`](/api-reference/live/transcripts) | Each update sent. | `transcript` |
 | Live [`events`](/api-reference/live/events) | Each update sent: the first report and each later update of an event. | `event_push` |
 | Live [`flight_status`](/api-reference/live/flight-status) | Each update sent, including the first. | `flight_status_update` |
 | Live [`airport_status`](/api-reference/live/airport-status) | Each update sent, including the first. | `airport_status_update` |
+| Live [`fix_status`](/api-reference/live/fix-status) | Each update sent. | `fix_status_push` |
 | Live [`pireps`](/api-reference/live/pireps) | Each update sent. | `pirep` |
 
 These routes are free: `GET /health`, `GET /api/v0/docs`, `GET /api/v0/pricing`, `GET /api/v0/facilities`, `GET /api/v0/facilities/search`, and `GET /api/v0/airlines`. Opening a live connection and subscribing are free, except for the first update of `flight_status` and `airport_status`.
@@ -61,10 +63,10 @@ These routes are free: `GET /health`, `GET /api/v0/docs`, `GET /api/v0/pricing`,
 
 <AccordionGroup>
   <Accordion title="Empty results">
-    A transcript list or PIREP search that returns nothing costs nothing. An event search always costs one `event_query_page`, even when no event matches. A flight status whose `status` is `null` is free: `X-Charged-Usd` is `0.000` and `X-Balance-Usd` is omitted.
+    A transcript list or PIREP search that returns nothing costs nothing. An event search always costs one `event_query_page`, even when no event matches, and a fix status request always costs one `fix_status_query`, even when no status is returned. A flight status whose `status` is `null` is free: `X-Charged-Usd` is `0.000` and `X-Balance-Usd` is omitted.
   </Accordion>
   <Accordion title="Requesting the same data again">
-    Every request is charged for what it returns, even if an earlier request returned the same transcript, event, or status. Store what you need instead of fetching it again.
+    Every request is charged for what it returns, even if an earlier request returned the same transcript, event, or status. A fix status in more than one of your live `fix_status` subscriptions is sent, and charged, on each. Store what you need instead of fetching it again.
   </Accordion>
   <Accordion title="Events with updates">
     `GET /api/v0/events` and `GET /api/v0/events/{event_id}` return an event with all its updates nested in it, charged as one `event_pull`. The live `events` topic sends the event again each time it is updated, and each message is charged as one `event_push`.

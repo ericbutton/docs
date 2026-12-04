@@ -27,6 +27,7 @@ Each endpoint compares `since` and `until` with its own timestamp, as the API re
 | --- | --- | --- | --- | --- |
 | [`GET /api/v0/transcripts`](/api-reference/transcripts/list) | The transcript's `received_at`. | 48 hours | `since` inclusive, `until` exclusive | Newest first; best match first with `q`. |
 | [`GET /api/v0/events`](/api-reference/events/search) | The `happened_at` of the event as first reported, or of any of its updates. | 48 hours | `since` and `until` inclusive | Best match first. |
+| [`GET /api/v0/fixes/status`](/api-reference/fixes/status) | The status's `happened_at`. | 7 days | `since` inclusive, `until` exclusive | Each fix's statuses oldest first. |
 | [`GET /api/v0/pireps`](/api-reference/pireps/search) | The PIREP's `happened_at`. | 6 hours | `since` inclusive, `until` exclusive | Best match first. |
 | [`GET /api/v0/flights/status`](/api-reference/flights/status) | Transmissions with `received_at` in the hour before `at`. | Not applicable | Not applicable | One status. |
 
@@ -43,6 +44,7 @@ An event is returned when its first report or any of its updates happened inside
 ## Exceptions
 
 - [`GET /api/v0/pireps`](/api-reference/pireps/search) selects by area instead of these filters, and its window is at most 6 hours.
+- [`GET /api/v0/fixes/status`](/api-reference/fixes/status) selects by `fix_names` instead of these filters, and its window is at most 7 days.
 - Live subscriptions on [`GET /api/v0/live`](/api-reference/live/connect) take their own parameters, listed for each topic.
 
 ## Coverage

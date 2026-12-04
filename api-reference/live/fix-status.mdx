@@ -1,0 +1,45 @@
+---
+title: "Fix status topic"
+sidebarTitle: "fix_status"
+description: "Stream each new traffic-management status of a set of fixes over the live WebSocket as soon as it is stored."
+---
+
+Streams each new status of a set of fixes, as soon as it is stored. Each update's `data` is one status with the same fields as one entry of `fixes[].statuses` in [Get fix status](/api-reference/fixes/status). See [Connect](/api-reference/live/connect) for the message format.
+
+## Parameters
+
+<ParamField body="fix_names" type="string[]" required>
+  Fix names, e.g. `["WHITE", "DARTZ"]`. 1 to 200 names, each 1 to 5 letters and digits. Case and surrounding spaces are ignored, and repeated names count once.
+</ParamField>
+
+```json
+{"action": "subscribe", "subscription_topic": "fix_status", "params": {"fix_names": ["WHITE", "DARTZ"]}}
+```
+
+## Updates
+
+Nothing is sent when you subscribe; use [Get fix status](/api-reference/fixes/status) for statuses stored before the subscription started. After that:
+
+- A status is sent once, when it is stored, and only when at least one of its transmissions is on an available channel.
+- A status can be stored after a later status of the same fix, for example when its audio arrives late. Use `happened_at` to order statuses and to find a fix's latest one.
+- To follow more than 200 fixes, open more subscriptions. A status of a fix in more than one of your subscriptions is sent, and charged, on each.
+
+```json
+{"message_type": "update", "subscription_id": "6a0f5d6e-2b8c-4f0e-9a4d-1c7e3b5f8d21", "subscription_topic": "fix_status", "charged_usd": "5.000", "balance_usd": "995.000", "data": {"fix_name": "DARTZ", "status": "miles_in_trail", "basis": "spoken", "miles_in_trail": 10, "minutes_in_trail": null, "expect_further_clearance_at": null, "happened_at": "2026-12-04T00:00:56.822268038Z", "evidence_audio_sample_ids": ["7161c4db-aa24-409c-8c21-45b959f82818"]}}
+```
+
+<Note>
+  A restriction can end without anyone saying so on frequency, so a fix's latest status is not necessarily still in effect.
+</Note>
+
+<Warning>
+  Statuses are written by a language model from transcripts and can contain mistakes. Check important details against the transcripts.
+</Warning>
+
+## Billing
+
+Each status sent is charged as one `fix_status_push`, at \$5.00. Subscribing is free. See [Pricing](/pricing) and [Billing](/concepts/billing).
+
+## Refusals
+
+The subscription is refused when `fix_names` is missing or empty, has more than 200 names, or has a name that is not 1 to 5 letters and digits.

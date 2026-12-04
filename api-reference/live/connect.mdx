@@ -71,7 +71,7 @@ A message the server cannot act on is answered with `error`. The connection stay
 </ParamField>
 
 <ParamField body="subscription_topic" type="string">
-  With `subscribe`: `transcripts`, `events`, `flight_status`, `airport_status`, or `pireps`.
+  With `subscribe`: `transcripts`, `events`, `flight_status`, `airport_status`, `fix_status`, or `pireps`.
 </ParamField>
 
 <ParamField body="params" type="object">
@@ -124,6 +124,7 @@ A message the server cannot act on is answered with `error`. The connection stay
 | `events` | [Events topic](/api-reference/live/events) |
 | `flight_status` | [Flight status topic](/api-reference/live/flight-status) |
 | `airport_status` | [Airport status topic](/api-reference/live/airport-status) |
+| `fix_status` | [Fix status topic](/api-reference/live/fix-status) |
 | `pireps` | [PIREPs topic](/api-reference/live/pireps) |
 
 ## Billing
@@ -136,6 +137,7 @@ Opening a connection and subscribing are free. Each update sent is charged at th
 | `events` | Each message: the first report of an event and each later update of it. | \$5.00 per message |
 | `flight_status` | Each status sent, including the first. A first status whose `status` is `null` is free. | \$0.12 per status |
 | `airport_status` | Each status sent, including the first. | \$1.50 per status |
+| `fix_status` | Each status sent. | \$5.00 per status |
 | `pireps` | Each PIREP sent. | \$0.15 per PIREP |
 
 The first update of `flight_status` and `airport_status` is charged when you subscribe; if that charge is refused, the server answers with `error` instead of `subscribed`. If the charge for a later update is refused, that subscription ends: the server sends `unsubscribed` with an `error` that says why. Each `update` reports what it cost in `charged_usd` and, when billed, the balance after it in `balance_usd`. The upgrade response does not report the cost of later updates. See [Pricing](/pricing) and [Billing](/concepts/billing).

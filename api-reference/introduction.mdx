@@ -37,9 +37,10 @@ Authorization: Bearer sk_...
 | `GET` | [`/api/v0/events/{event_id}`](/api-reference/events/get) | One event with all its updates. |
 | `GET` | [`/api/v0/flights/status`](/api-reference/flights/status) | The latest status of one flight at a given time. |
 | `GET` | [`/api/v0/airports/status`](/api-reference/airports/status) | What is going on at one airport right now: runways, flow, traffic programs, and what was heard on frequency. |
+| `GET` | [`/api/v0/fixes/status`](/api-reference/fixes/status) | The statuses of a list of fixes in a time window, oldest first: in-trail restrictions, closures, and holding, with the transmissions they were heard in. |
 | `GET` | [`/api/v0/pireps`](/api-reference/pireps/search) | Search pilot weather reports made near a point. |
 | `POST` | [`/api/v0/answers`](/api-reference/answers/create) | Answer a question from radio transcripts, ADS-B, FAA SWIM records, weather, and the web, with the evidence behind it. |
-| `GET` | [`/api/v0/live`](/api-reference/live/connect) | WebSocket that streams live transcripts, events, flight statuses, airport statuses, and PIREPs. |
+| `GET` | [`/api/v0/live`](/api-reference/live/connect) | WebSocket that streams live transcripts, events, flight statuses, airport statuses, fix statuses, and PIREPs. |
 
 ## Conventions
 

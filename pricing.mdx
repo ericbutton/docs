@@ -26,6 +26,9 @@ The Enhanced Radar API is pay as you go. Your organization adds funds in the [da
 | Event, pushed live | `event_push` | \$5.00 |
 | Flight status | `flight_status_update` | \$0.12 |
 | Airport status | `airport_status_update` | \$1.50 |
+| Fix status request | `fix_status_query` | \$1.00 |
+| Fix status, pulled | `fix_status_pull` | \$2.00 |
+| Fix status, pushed live | `fix_status_push` | \$5.00 |
 | PIREP | `pirep` | \$0.15 |
 | Answer record reviewed | `answer_record` | \$0.01, at least 300 records per answer |
 
@@ -40,6 +43,7 @@ The Enhanced Radar API is pay as you go. Your organization adds funds in the [da
 | [`GET /api/v0/events/{event_id}`](/api-reference/events/get) | The event, with all its updates. | \$1.00 |
 | [`GET /api/v0/flights/status`](/api-reference/flights/status) | The status. Free when `status` is `null`. | \$0.12 |
 | [`GET /api/v0/airports/status`](/api-reference/airports/status) | The status. | \$1.50 |
+| [`GET /api/v0/fixes/status`](/api-reference/fixes/status) | Each request, whatever the number of fixes and even when no status is returned, plus each status returned. | \$1.00 per request plus \$2.00 per status |
 | [`GET /api/v0/pireps`](/api-reference/pireps/search) | Each PIREP returned. An empty result is free. | \$0.15 per PIREP |
 | [`POST /api/v0/answers`](/api-reference/answers/create) | Each record reviewed, at least 300 and at most `record_limit`. | \$0.01 per record |
 
@@ -53,6 +57,7 @@ Opening a [live WebSocket](/api-reference/live/connect) and subscribing are free
 | [`events`](/api-reference/live/events) | Each message: the first report of an event and each later update of it. | \$5.00 per message |
 | [`flight_status`](/api-reference/live/flight-status) | Each status sent, including the first, which is sent when you subscribe. A first status whose `status` is `null` is free. | \$0.12 per status |
 | [`airport_status`](/api-reference/live/airport-status) | Each status sent, including the first, which is sent when you subscribe. | \$1.50 per status |
+| [`fix_status`](/api-reference/live/fix-status) | Each status sent. A status of a fix in more than one of your subscriptions is charged on each. | \$5.00 per status |
 | [`pireps`](/api-reference/live/pireps) | Each PIREP sent. | \$0.15 per PIREP |
 
 ## Free routes

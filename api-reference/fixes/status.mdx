@@ -1,0 +1,153 @@
+---
+title: "Get fix status"
+description: "Returns the traffic-management statuses of up to 10 fixes in a time window: in-trail restrictions, closures, and holding, with the transmissions they were heard in."
+api: "GET /api/v0/fixes/status"
+keywords:
+  - "fix"
+  - "waypoint"
+  - "miles in trail"
+  - "MIT"
+  - "minutes in trail"
+  - "holding"
+  - "EFC"
+  - "departure gate"
+---
+
+Returns the statuses of a list of fixes in a time window, each fix's oldest first. A fix is a named point that aircraft are routed over, such as a waypoint or an intersection, e.g. `WHITE` or `DARTZ`. A status is a traffic-management restriction or change on the fix heard on frequency:
+
+- aircraft spaced in trail over it,
+- the fix or its departure gate stopped,
+- aircraft holding at it,
+- or a restriction ending.
+
+Each status lists the transmissions it was heard in.
+
+Statuses are a complete record of what was heard. A status is added at its own `happened_at` even when it is found after later ones, for example when its audio arrives late, so a window you have already read can gain a status.
+
+<Note>
+  A status says what was heard at `happened_at`. A restriction can end without anyone saying so on frequency, so a fix's latest status is not necessarily still in effect.
+</Note>
+
+## Query parameters
+
+<ParamField query="fix_names" type="string" required>
+  Comma-separated fix names, e.g. `WHITE,DARTZ`. 1 to 10 names, each 1 to 5 letters and digits. Case and surrounding spaces are ignored, and repeated names count once.
+</ParamField>
+
+<ParamField query="since" type="string" required>
+  Start of the window, inclusive. RFC 3339. See [Times](/concepts/times).
+</ParamField>
+
+<ParamField query="until" type="string" required>
+  End of the window, exclusive. Must be after `since` and at most 7 days later.
+</ParamField>
+
+The window selects by `happened_at`. A request returns every status in the window; when the fixes have more than 1,000 statuses in it together, the request returns `400`. Ask for fewer fixes or a shorter window.
+
+## Response
+
+<ResponseField name="fixes" type="array">
+  One entry for each requested fix, in alphabetical order of `fix_name`, including fixes with no statuses in the window.
+
+  <Expandable title="fix">
+    <ResponseField name="fix_name" type="string">
+      The fix, in upper case.
+    </ResponseField>
+
+    <ResponseField name="statuses" type="array">
+      The fix's statuses in the window, oldest `happened_at` first. Empty when there are none, including when the name is not a fix.
+
+      <Expandable title="status">
+        <ResponseField name="fix_name" type="string">
+          The fix, repeated from the entry.
+        </ResponseField>
+
+        <ResponseField name="status" type="string">
+          - `miles_in_trail`: aircraft over the fix are spaced by `miles_in_trail` miles.
+          - `minutes_in_trail`: spaced by `minutes_in_trail` minutes.
+          - `in_trail`: spaced in trail, with no value said.
+          - `closed`: the fix, or the gate, route, or direction it serves, is stopped.
+          - `holding`: aircraft are held in the air at the fix.
+          - `open`: the restriction or holding at the fix ended and nothing replaced it.
+        </ResponseField>
+
+        <ResponseField name="basis" type="string">
+          `spoken` when the fix was named on frequency; `inferred` when only a direction or procedure was named and the fix was worked out from it, for example "stopped northbound" applied to an airport's northbound departure gates.
+        </ResponseField>
+
+        <ResponseField name="miles_in_trail" type="integer | null">
+          Spacing in miles. Set only when `status` is `miles_in_trail`.
+        </ResponseField>
+
+        <ResponseField name="minutes_in_trail" type="integer | null">
+          Spacing in minutes. Set only when `status` is `minutes_in_trail`.
+        </ResponseField>
+
+        <ResponseField name="expect_further_clearance_at" type="string | null">
+          With `holding`: the expect-further-clearance time given to holding aircraft, in UTC. `null` when none was given or it could not be read as a time.
+        </ResponseField>
+
+        <ResponseField name="happened_at" type="string">
+          When the status was heard, in UTC, accurate to within 20 seconds. Use it to order statuses.
+        </ResponseField>
+
+        <ResponseField name="evidence_audio_sample_ids" type="string[]">
+          Transmissions the status was heard in, oldest first. Pass each to [Get transcript](/api-reference/transcripts/get) or [Get transcript audio](/api-reference/transcripts/audio). Only transmissions on available channels are listed, and a status with none is not returned.
+        </ResponseField>
+      </Expandable>
+    </ResponseField>
+  </Expandable>
+</ResponseField>
+
+<Warning>
+  Statuses are written by a language model from transcripts and can contain mistakes, most often in an `inferred` fix or a fix name misheard on frequency. Check important details against the transcripts.
+</Warning>
+
+## Billing
+
+Each request is charged as one `fix_status_query`, at \$1.00, whatever the number of fixes and even when no status is returned. Each status returned is charged as one `fix_status_pull`, at \$2.00. See [Pricing](/pricing) and [Billing](/concepts/billing).
+
+## Errors
+
+| Status | Meaning |
+| --- | --- |
+| `400` | `fix_names` is missing, has more than 10 names, or has a name that is not 1 to 5 letters and digits; `since` or `until` is missing or invalid, or they are more than 7 days apart; or the fixes have more than 1,000 statuses in the window. |
+
+<RequestExample>
+
+```bash cURL
+curl -H "Authorization: Bearer $ER_API_KEY" \
+  "https://api.enhancedradar.com/api/v0/fixes/status?fix_names=DARTZ,WHITE&since=2026-12-01T00:00:00Z&until=2026-12-05T00:00:00Z"
+```
+
+</RequestExample>
+
+<ResponseExample>
+
+```json 200
+{
+  "fixes": [
+    {
+      "fix_name": "DARTZ",
+      "statuses": [
+        {
+          "fix_name": "DARTZ",
+          "status": "miles_in_trail",
+          "basis": "spoken",
+          "miles_in_trail": 10,
+          "minutes_in_trail": null,
+          "expect_further_clearance_at": null,
+          "happened_at": "2026-12-04T00:00:56.822268038Z",
+          "evidence_audio_sample_ids": ["7161c4db-aa24-409c-8c21-45b959f82818"]
+        }
+      ]
+    },
+    {
+      "fix_name": "WHITE",
+      "statuses": []
+    }
+  ]
+}
+```
+
+</ResponseExample>

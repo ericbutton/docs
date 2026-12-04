@@ -3,7 +3,7 @@ title: "Introduction"
 description: "US air traffic control radio data"
 ---
 
-The Enhanced Radar API gives you US air traffic control radio data: transcripts of ATC transmissions, the facilities and channels they come from, and what we derive from them, such as events, flight and airport statuses, and pilot weather reports.
+The Enhanced Radar API gives you US air traffic control radio data: transcripts of ATC transmissions, the facilities and channels they come from, and what we derive from them, such as events, flight, airport, and fix statuses, and pilot weather reports.
 
 Every route is under `https://api.enhancedradar.com`. All paths are under `/api/v0` except `/health`.
 
@@ -30,6 +30,10 @@ Every route is under `https://api.enhancedradar.com`. All paths are under `/api/
     Runways, flow, traffic programs, weather, and what was heard on frequency at one airport.
   </Card>
 
+  <Card title="Fix status" icon="location-crosshairs" href="/api-reference/fixes/status">
+    Miles-in-trail, closures, and holding heard on frequency at named fixes such as `WHITE` or `DARTZ`.
+  </Card>
+
   <Card title="PIREPs" icon="cloud-bolt" href="/api-reference/pireps/search">
     Pilot weather reports heard on frequency near a point, in plain language and FAA format.
   </Card>
@@ -41,8 +45,8 @@ Every route is under `https://api.enhancedradar.com`. All paths are under `/api/
 
 ## Pull or stream
 
-- **Pull:** Transcript and event searches accept time windows of up to 48 hours; [PIREPs](/api-reference/pireps/search) are limited to 6 hours. See [Selecting data](/concepts/selecting-data).
-- **Stream:** one WebSocket at `GET /api/v0/live` streams transcripts, events, flight statuses, airport statuses, and PIREPs as they happen. See [Live updates](/guides/live-updates).
+- **Pull:** Transcript and event searches accept time windows of up to 48 hours; [fix statuses](/api-reference/fixes/status) to 7 days; [PIREPs](/api-reference/pireps/search) to 6 hours. See [Selecting data](/concepts/selecting-data).
+- **Stream:** one WebSocket at `GET /api/v0/live` streams transcripts, events, flight statuses, airport statuses, fix statuses, and PIREPs as they happen. See [Live updates](/guides/live-updates).
 
 ## Learn the basics
 
