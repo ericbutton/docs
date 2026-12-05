@@ -164,6 +164,21 @@
       "source": "/docs/api/:slug*",
       "destination": "/:slug*",
       "permanent": true
+    },
+    {
+      "source": "/billing",
+      "destination": "/concepts/billing",
+      "permanent": true
+    },
+    {
+      "source": "/facilities-and-channels",
+      "destination": "/concepts/facilities-and-channels",
+      "permanent": true
+    },
+    {
+      "source": "/selecting-data",
+      "destination": "/concepts/selecting-data",
+      "permanent": true
     }
   ]
 }
